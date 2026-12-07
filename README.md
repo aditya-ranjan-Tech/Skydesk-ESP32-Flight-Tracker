@@ -35,6 +35,18 @@ A small 5V cooling fan is also integrated into the setup for continuous operatio
 4. **Persistent Storage:** Implemented EEPROM to remember the last active display mode.
 5. **Cooling Integration:** Added a 5V fan to the hardware setup.
 
+
+## Project Gallery
+
+<p align="center">
+  <img src="images/skydesk-full-setup.jpg" width="48%" alt="SkyDesk Full Setup">
+  <img src="images/skydesk-display.jpg" width="48%" alt="SkyDesk Display">
+</p>
+
+<p align="center">
+  <img src="images/skydesk-hardware.jpg" width="65%" alt="SkyDesk Hardware">
+</p>
+
 ## Display Modes
 
 | # | Mode | Description |

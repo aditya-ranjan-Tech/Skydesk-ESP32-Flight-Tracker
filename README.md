@@ -13,6 +13,12 @@ Originally developed as an ESP32-based aircraft tracking system, the project gra
 
 ## Project Overview
 
+## Project Demonstration
+
+Watch SkyDesk in action:
+
+- **Demo Video:** [Watch SkyDesk Demonstration](https://drive.google.com/file/d/1f5_rO6u0XABuS6CI5Vc0AeB7vADppJc8/view?usp=drivesdk)
+
 SkyDesk explores the integration of embedded systems, Wi-Fi connectivity, public APIs and real-time data visualization.
 
 The ESP32 connects to the internet, retrieves information from external APIs and displays it on an ILI9341 SPI TFT screen.

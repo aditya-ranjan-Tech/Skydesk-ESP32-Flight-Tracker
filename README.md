@@ -1,9 +1,11 @@
-<p align="center">
-  <img src="images/skydesk-banner.jpg" alt="SkyDesk Smart Display" width="100%">
-</p>
+
 # SkyDesk
 
 **A 5-mode rotating smart information display powered by ESP32.**
+
+<p align="center">
+  <img src="images/skydesk-banner.jpg" alt="SkyDesk Smart Display" width="100%">
+</p>
 
 SkyDesk is a compact smart desk display that brings real-time information to your desk through five automatically rotating information modes on a 2.8-inch TFT display.
 

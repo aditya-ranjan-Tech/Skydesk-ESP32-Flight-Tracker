@@ -1,3 +1,6 @@
+<p align="center">
+  <img src="images/skydesk-banner.jpg" alt="SkyDesk Smart Display" width="100%">
+</p>
 # SkyDesk
 
 **A 5-mode rotating smart information display powered by ESP32.**

@@ -1,15 +1,15 @@
 
 # SkyDesk
 
-**A 5-mode rotating smart information display powered by ESP32.**
+**A 5-mode smart information display powered by ESP32.**
 
 <p align="center">
   <img src="images/skydesk-banner.jpg" alt="SkyDesk Smart Display" width="100%">
 </p>
 
-SkyDesk is a compact smart desk display that brings real-time information to your desk through five automatically rotating information modes on a 2.8-inch TFT display.
+SkyDesk is a compact smart desk display that brings real-time information to your desk through five information modes on a 2.8-inch TFT display.
 
-Originally developed as an ESP32-based aircraft tracking system, the project gradually evolved into a multi-functional information display integrating live flight data, cricket scores, weather, air quality, news and time.
+Originally developed as an ESP32-based aircraft tracking system, the project gradually evolved into a multi-functional information display integrating flight data, cricket scores, Formula 1 results, weather, air quality, news and time.
 
 ## Project Overview
 
@@ -23,7 +23,7 @@ SkyDesk explores the integration of embedded systems, Wi-Fi connectivity, public
 
 The ESP32 connects to the internet, retrieves information from external APIs and displays it on an ILI9341 SPI TFT screen.
 
-The system automatically rotates between five display modes. EEPROM is used to save the last active mode, allowing the device to resume from its previous mode after restarting.
+The system includes five operating modes. The ESP32 Preferences library stores the current mode index in non-volatile storage and selects the next mode when the device restarts. The selected mode remains active during that power session.
 
 A small 5V cooling fan is also integrated into the setup for continuous operation.
 
@@ -31,27 +31,27 @@ A small 5V cooling fan is also integrated into the setup for continuous operatio
 
 1. **Flight Tracker:** Started with an ESP32-based aircraft tracking system using live flight data APIs.
 2. **Feature Expansion:** Added four additional information modes to extend the functionality.
-3. **Mode Integration:** Combined all five modes into one system with automatic switching.
-4. **Persistent Storage:** Implemented EEPROM to remember the last active display mode.
+3. **Mode Integration:** Combined all five information modes into one system.
+4. **Persistent Storage:** Implemented ESP32 Preferences to store the mode index and select the next mode after restarting.
 5. **Cooling Integration:** Added a 5V fan to the hardware setup.
 
 ## Display Modes
 
 | # | Mode | Description |
 |---|---|---|
-| 1 | Flight Tracker | Live aircraft information through API integration |
-| 2 | IPL Live Score | Live IPL cricket match scores |
-| 3 | Weather and AQI | Current weather conditions and air quality information |
-| 4 | Live News | Latest news headlines |
-| 5 | Time and Key Data | Current time and important information at a glance |
+| 1 | Flight Tracker | Aircraft information retrieved through the OpenSky API |
+| 2 | Live Sports | IPL cricket scores and Formula 1 results |
+| 3 | Weather & AQI | Weather conditions and air quality information |
+| 4 | News Headlines | Latest news headlines |
+| 5 | Smart Desk | Time, date, temperature, humidity, nearby flight information, cricket scores and air quality |
 
 ## Key Features
 
 - ESP32-based embedded system with built-in Wi-Fi
-- Five automatically rotating display modes
-- Live information retrieved through external APIs
+- Five independent information modes
+- Information retrieved through external APIs
 - 2.8-inch ILI9341 SPI TFT display (240 × 320)
-- EEPROM-based mode persistence
+- Preferences-based mode persistence
 - Integrated 5V cooling fan
 - Compact desk-friendly design
 
@@ -99,8 +99,8 @@ Refer to the `circuit-diagram/` folder for the complete wiring diagram.
 - **ArduinoJson:** JSON response parsing
 - **WiFi:** Wireless network connectivity
 - **HTTPClient:** HTTP API requests
-- **WiFiClientSecure:** Secure network communication
-- **EEPROM:** Persistent storage of the active mode
+- **WiFiClientSecure:** HTTPS network requests
+- **Preferences:** Non-volatile storage of the display mode index
 - **time.h / NTP:** Network-based time synchronization
 
 ## APIs and Data Sources
@@ -109,13 +109,15 @@ SkyDesk uses external APIs to retrieve information for its different display mod
 
 | Display Mode | Data Source |
 |---|---|
-| Flight Tracker | Flight data API |
-| IPL Live Score | Cricket data API |
-| Weather and AQI | Weather and air quality APIs |
-| Live News | News headlines API |
-| Time and Key Data | NTP time synchronization |
+| Flight Tracker | OpenSky API |
+| Live Sports | ESPN API and Jolpi Formula 1 API |
+| Weather & AQI | Open-Meteo Weather and Air Quality APIs |
+| News Headlines | NewsData.io API |
+| Smart Desk | NTP time synchronization and data from the other APIs |
 
-API credentials may be required depending on the service.
+The flight tracker searches for aircraft within a geographic bounding box around the configured location. It does not apply a strict 10 km radius filter.
+
+API credentials may be required depending on the service. The NewsData.io API requires an API key.
 
 Users must configure their own API credentials before running the project.
 
@@ -132,10 +134,12 @@ Users must configure their own API credentials before running the project.
 
 **Security Note:** Never upload personal Wi-Fi passwords or private API keys to a public repository. Use placeholder values in shared source code.
 
+**Implementation Note:** The current firmware uses `WiFiClientSecure` with certificate verification disabled. This should be improved before using the device in a security-sensitive environment.
+
 ## Repository Structure
 
 ```text
-ESP32-Flight-Tracker/
+SkyDesk-ESP32-Smart-Display/
 │
 ├── source-code/
 │   └── Firmware and source code
@@ -168,5 +172,3 @@ Embedded Systems | Robotics | IoT | Hardware-Software Integration
 
 - **GitHub:** [aditya-ranjan-Tech](https://github.com/aditya-ranjan-Tech)
 - **LinkedIn:** [Aditya Ranjan](https://in.linkedin.com/in/aditya-ranjan-6770a9440)
-
-
